@@ -39,12 +39,6 @@ object SalaryCalculator {
 
     private val dateFormat = SimpleDateFormat("dd-MM-yyyy", Locale.ENGLISH)
 
-    /**
-     * একদিনের Clean Money
-     *  Add   = Shift Total + Paid in Careem − Hala Peak
-     *  Minus = KmHired×জ্বালানি রেট + Tollways + Bookings×রেট + সাধারণ ট্রিপ×রেট + AirportTrips×রেট (Taxi type অনুযায়ী)
-     *  Clean = Add − Minus
-     */
     // প্রতিদিনের নিজের Taxi type ব্যবহার হয়; দিনে type লেখা না থাকলে fallback (বর্তমান type) ধরা হয়
     fun typeFor(record: ShiftRecord, fallback: TaxiType): TaxiType =
         try { TaxiType.valueOf(record.taxiType) } catch (e: Exception) { fallback }
@@ -83,7 +77,6 @@ object SalaryCalculator {
         val normalTrips: Int
         if (isAirport) {
             // Airport Taxi: Bookings সবসময় ০ (চার্জ নেই)।
-            // "Shift Trips" ঘর = সাধারণ ৩ AED ট্রিপ, "Airport Trips" ঘর = ২০ AED ট্রিপ (ড্রাইভার ঠিক করে দেয়)
             bookingsCharged = 0
             normalTrips = record.shiftTrips.coerceAtLeast(0)
             airportTrips = record.airportTrips.coerceAtLeast(0)
@@ -131,15 +124,16 @@ object SalaryCalculator {
             val clean = cleanMoneyFor(record, taxiType)
             runningTotal += clean
             val average = runningTotal / (index + 1)
-            val slabPercent = CommissionSlab.percentFor(average)
+            // দিনের সারির % = ওই দিনের নিজের Clean Money কোন স্ল্যাবে পড়ে (হোম পেজের % আলাদা, পুরো পিরিয়ডের গড় দিয়ে)
+            val dayPercent = CommissionSlab.percentFor(clean)
             dayResults.add(
                 DayResult(
                     record = record,
                     cleanMoney = clean,
                     runningTotal = runningTotal,
                     runningAverage = average,
-                    slabPercent = slabPercent,
-                    dailyEarning = clean * (slabPercent / 100.0),
+                    slabPercent = dayPercent,
+                    dailyEarning = clean * (dayPercent / 100.0),
                     deposit = depositFor(record)
                 )
             )
@@ -165,8 +159,7 @@ object SalaryCalculator {
 
         val finalSalary = baseSalary + extraAdd - fuelPenalty
 
-        // পরের স্ল্যাবে (গড় >= সর্বনিম্ন) পৌঁছাতে বাকি কাজের দিনগুলোয় দৈনিক কত Clean Money লাগবে:
-        //   (পরের স্ল্যাবের গড় × (এ পর্যন্ত দিন + বাকি দিন) − এ পর্যন্ত মোট) ÷ বাকি দিন
+        // পরের স্ল্যাবে পৌঁছাতে বাকি কাজের দিনগুলোয় দৈনিক কত Clean Money লাগবে
         val nextSlab = CommissionSlab.nextSlab(averageAll)
         var aedPerDayNeeded: Double? = null
         val remainingWork = Math.max(1, Math.round(remainingCalendarDays() * AppRules.EXPECTED_WORK_RATIO).toInt())

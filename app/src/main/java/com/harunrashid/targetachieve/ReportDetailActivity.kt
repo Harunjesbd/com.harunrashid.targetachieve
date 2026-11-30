@@ -86,10 +86,11 @@ class ReportDetailActivity : AppCompatActivity() {
         binding.tvTripsBookings.text = r.bookings.toString()
         binding.tvTripsAirport.text = r.airportTrips.toString()
 
-        // মোট Deposit (পুরনো রিপোর্টে তথ্য না থাকলে কার্ড লুকানো)
+        // মোট Deposit, KM Hired, KM Vacant (পুরনো রিপোর্টে তথ্য না থাকলে "-")
         val dep = if (r.totalDeposit > 0) r.totalDeposit else r.days.sumOf { it.deposit }
         binding.tvTotalDeposit.text = if (dep > 0) "${f0(dep)} AED" else "-"
         binding.tvTotalKm.text = if (r.totalKmHired > 0) "${f0(r.totalKmHired)} km" else "-"
+        binding.tvTotalKmVacant.text = if (r.totalKmVacant > 0) "${f0(r.totalKmVacant)} km" else "-"
 
         binding.tvAchievedTarget.text = String.format(Locale.ENGLISH, "%.1f%%", r.achievedTargetPercent)
         val top = CommissionSlab.TABLE.last().percent

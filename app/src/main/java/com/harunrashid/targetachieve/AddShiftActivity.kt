@@ -23,6 +23,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import androidx.lifecycle.lifecycleScope
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.DocumentReference
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.text.TextRecognition
@@ -31,6 +32,7 @@ import com.harunrashid.targetachieve.databinding.ActivityAddShiftBinding
 import com.harunrashid.targetachieve.logic.AppRules
 import com.harunrashid.targetachieve.logic.MlKitOcrHelper
 import com.harunrashid.targetachieve.logic.RateProvider
+import com.harunrashid.targetachieve.logic.SalaryCalculator
 import com.harunrashid.targetachieve.logic.ShiftTextParser
 import com.harunrashid.targetachieve.models.ShiftRecord
 import com.harunrashid.targetachieve.models.TaxiType
@@ -57,6 +59,9 @@ class AddShiftActivity : AppCompatActivity() {
     private var blinkAnim: ObjectAnimator? = null
     private var lastOcrText: String = ""   // ডিবাগ: "Data loaded" লেখায় অনেকক্ষণ চেপে ধরলে দেখা যায়
     private var tripsMismatch = false       // রসিদে Bookings > Shift Trips পড়া হলে true (OCR ভুল সম্ভব)
+
+    // একই তারিখের একাধিক রসিদ: প্রতিটি পড়া রসিদ এখানে জমে, ফর্মে সবার যোগফল দেখায়
+    private val receipts = mutableListOf<ShiftRecord>()
 
     private val cameraLauncher = registerForActivityResult(ActivityResultContracts.TakePicture()) { success ->
         if (success) {
@@ -165,13 +170,13 @@ class AddShiftActivity : AppCompatActivity() {
         binding.tvDate.setOnClickListener { showDatePicker() }
 
         binding.btnCapture.setOnClickListener {
-            showPhotoGuideline {
+            askAddMode {
                 checkCameraPermissionAndLaunch()
             }
         }
 
         binding.btnGallery.setOnClickListener {
-            showPhotoGuideline {
+            askAddMode {
                 galleryLauncher.launch("image/*")
             }
         }
@@ -252,7 +257,7 @@ class AddShiftActivity : AppCompatActivity() {
                         "• Airport Trips box = AIRPORT trips (${rate(RateProvider.activeFor(TaxiType.AIRPORT_TAXI).airportTripRate)} AED each)"
             } else {
                 (if (tripsMismatch) "❗ Check Shift Trips / Bookings on the receipt: Shift Trips is 0 or smaller than Bookings + Airport. Rule: Shift Trips = Bookings + Airport + Normal. Normal trips cannot be minus (counted as 0).\n" else "") +
-                "⚠ SHIFT TAXI: Please check the trips!\n" +
+                        "⚠ SHIFT TAXI: Please check the trips!\n" +
                         "• Shift Trips & Bookings boxes = numbers printed on the receipt\n" +
                         "• Airport Trips box = AIRPORT trips (${rate(RateProvider.activeFor(TaxiType.SHIFT_TAXI).airportTripRate)} AED each)"
             }
@@ -308,6 +313,28 @@ class AddShiftActivity : AppCompatActivity() {
         }
     }
 
+    // আগে রসিদ যোগ করা থাকলে: আরেকটা যোগ করবে নাকি নতুন করে শুরু, জিজ্ঞেস করা হয়
+    private fun askAddMode(onGo: () -> Unit) {
+        if (receipts.isEmpty()) {
+            showPhotoGuideline(onGo)
+            return
+        }
+        AlertDialog.Builder(this)
+            .setTitle("${receipts.size} receipt(s) already added")
+            .setMessage(
+                "Add another receipt for the SAME date? Its numbers will be added to the totals.\n\n" +
+                        "একই তারিখের আরেকটি রসিদ যোগ করবেন? নতুন সংখ্যা আগের সাথে যোগ হবে।\n\n" +
+                        "Tip: edit boxes only AFTER all receipts are added."
+            )
+            .setPositiveButton("➕ Add another") { _, _ -> showPhotoGuideline(onGo) }
+            .setNegativeButton("🔄 Start over") { _, _ ->
+                receipts.clear()
+                showPhotoGuideline(onGo)
+            }
+            .setNeutralButton("Cancel", null)
+            .show()
+    }
+
     private fun showPhotoGuideline(onContinue: () -> Unit) {
         AlertDialog.Builder(this)
             .setTitle("Photo Tip")
@@ -340,8 +367,11 @@ class AddShiftActivity : AppCompatActivity() {
             .setMessage("Make sure the photo is clear and complete. Press Continue to read data.")
             .setPositiveButton("Continue") { _, _ -> runOcr(bitmap) }
             .setNegativeButton("Retake") { _, _ ->
-                binding.ivPreview.visibility = View.GONE
-                binding.formContainer.visibility = View.GONE
+                // আগের রসিদ থাকলে ফর্ম লুকানো হয় না
+                if (receipts.isEmpty()) {
+                    binding.ivPreview.visibility = View.GONE
+                    binding.formContainer.visibility = View.GONE
+                }
             }
             .setCancelable(false)
             .show()
@@ -377,7 +407,6 @@ class AddShiftActivity : AppCompatActivity() {
                 // Shift Trips পড়া না গেলে, বা Bookings+Airport মোটের চেয়ে বেশি দেখালে (সংখ্যা ভুল পড়ার লক্ষণ) দ্বিতীয়বার পড়া হয়
                 val suspicious = first.shiftTrips == 0 || first.bookings + first.airportTrips > first.shiftTrips
                 if (suspicious) {
-                    // Shift Trips পড়া যায়নি: ছবি বড় ও স্পষ্ট করে দ্বিতীয়বার পড়া হয়, তারপর দুই ফল মেলানো হয়
                     binding.tvOcrStatus.text = "Reading again for better accuracy..."
                     val big = enhanceForOcr(bitmap)
                     recognizer.process(InputImage.fromBitmap(big, 0))
@@ -394,16 +423,42 @@ class AddShiftActivity : AppCompatActivity() {
             .addOnFailureListener { e ->
                 binding.progressBar.visibility = View.GONE
                 binding.tvOcrStatus.text = "Could not read image - please enter manually"
-                fillForm(ShiftRecord(dateString = sdf.format(selectedDate.time)))
+                // আগের রসিদ থাকলে ফর্মের সংখ্যা মোছা হয় না
+                if (receipts.isEmpty()) fillForm(ShiftRecord(dateString = sdf.format(selectedDate.time)))
                 binding.formContainer.visibility = View.VISIBLE
                 Toast.makeText(this, "OCR failed: ${e.message}", Toast.LENGTH_LONG).show()
             }
     }
 
     private fun finishOcr(parsed: ShiftRecord) {
-        fillForm(parsed)
         binding.progressBar.visibility = View.GONE
-        binding.tvOcrStatus.text = "Data loaded - please check and edit if needed"
+        // একই রসিদ দুইবার তুললে ধরা হয় (দুইবার যোগ হয়ে গেলে হিসাব ভুল হতো)
+        if (receipts.any { sameReceipt(it, parsed) }) {
+            AlertDialog.Builder(this)
+                .setTitle("Same receipt?")
+                .setMessage("This receipt looks the same as one already added. Add it again?\n\nএই রসিদটি আগের একটির মতোই দেখাচ্ছে। আবার যোগ করবেন?")
+                .setPositiveButton("Skip it") { _, _ ->
+                    binding.tvOcrStatus.text = "Receipt skipped (already added)"
+                }
+                .setNegativeButton("Add anyway") { _, _ -> acceptReceipt(parsed) }
+                .setCancelable(false)
+                .show()
+            return
+        }
+        acceptReceipt(parsed)
+    }
+
+    private fun sameReceipt(a: ShiftRecord, b: ShiftRecord): Boolean =
+        a.startTime == b.startTime && a.finishTime == b.finishTime &&
+                a.shiftTotal == b.shiftTotal && a.shiftTrips == b.shiftTrips &&
+                a.kmHired == b.kmHired && a.paidInCareem == b.paidInCareem
+
+    private fun acceptReceipt(parsed: ShiftRecord) {
+        receipts.add(parsed)
+        fillForm(sumReceipts())
+        binding.tvOcrStatus.text =
+            if (receipts.size == 1) "Data loaded - please check and edit if needed"
+            else "${receipts.size} receipts added - totals combined. Please check and edit if needed"
         binding.tvOcrStatus.setOnLongClickListener {
             AlertDialog.Builder(this)
                 .setTitle("OCR raw text (debug)")
@@ -420,6 +475,31 @@ class AddShiftActivity : AppCompatActivity() {
         showTripAlert()
         binding.formContainer.visibility = View.VISIBLE
     }
+
+    private fun r2(x: Double): Double = Math.round(x * 100.0) / 100.0
+
+    // সব রসিদের যোগফল (দশমিক ২ ঘর পর্যন্ত গোল)
+    private fun sumReceipts(): ShiftRecord = ShiftRecord(
+        dateString = sdf.format(selectedDate.time),
+        driverNo = receipts.firstOrNull { it.driverNo.isNotEmpty() }?.driverNo ?: "",
+        startTime = receipts.firstOrNull { it.startTime.isNotEmpty() }?.startTime ?: "",
+        finishTime = receipts.lastOrNull { it.finishTime.isNotEmpty() }?.finishTime ?: "",
+        waitingCharges = r2(receipts.sumOf { it.waitingCharges }),
+        creditCards = r2(receipts.sumOf { it.creditCards }),
+        cash = r2(receipts.sumOf { it.cash }),
+        totalSharjah = r2(receipts.sumOf { it.totalSharjah }),
+        totalTollways = r2(receipts.sumOf { it.totalTollways }),
+        totalAmount = r2(receipts.sumOf { it.totalAmount }),
+        shiftTotal = r2(receipts.sumOf { it.shiftTotal }),
+        shiftTrips = receipts.sumOf { it.shiftTrips },
+        bookings = receipts.sumOf { it.bookings },
+        airportTrips = receipts.sumOf { it.airportTrips },
+        kmHired = r2(receipts.sumOf { it.kmHired }),
+        kmVacant = r2(receipts.sumOf { it.kmVacant }),
+        paidInCareem = r2(receipts.sumOf { it.paidInCareem }),
+        halaPeak = r2(receipts.sumOf { it.halaPeak }),
+        tips = r2(receipts.sumOf { it.tips })
+    )
 
     // প্রথম পাসে ০ আসা ঘরে দ্বিতীয় পাসের মান বসানো হয়
     private fun mergeRecords(a: ShiftRecord, b: ShiftRecord): ShiftRecord = a.copy(
@@ -489,7 +569,6 @@ class AddShiftActivity : AppCompatActivity() {
         binding.etShiftTotal.setText(record.shiftTotal.toString())
         binding.etTotalSharjah.setText(record.totalSharjah.toString())
         binding.etTotalTollways.setText(record.totalTollways.toString())
-        // রসিদে যা ছাপা আছে তাই বসে (Shift Trips ও Bookings আলাদাভাবে গোনা)
         // Shift Taxi: দুই ঘরেই রসিদের আসল সংখ্যা। Airport Taxi: রসিদের Bookings = Airport ট্রিপ, তাই সাধারণ ট্রিপ = Shift Trips − Bookings
         val shiftBox = if (isAirport) (record.shiftTrips - record.bookings).coerceAtLeast(0) else record.shiftTrips
         binding.etShiftTrips.setText(shiftBox.toString())
@@ -565,11 +644,61 @@ class AddShiftActivity : AppCompatActivity() {
         )
 
         lifecycleScope.launch {
-            try {
-                db.collection("users").document(uid)
-                    .collection("shifts").document(dateString)
-                    .set(record).await()
+            val ref = db.collection("users").document(uid).collection("shifts").document(dateString)
+            // এই তারিখে আগে থেকে সেভ করা ডাটা আছে কিনা দেখা
+            val old: ShiftRecord? = try {
+                ref.get().await().toObject(ShiftRecord::class.java)
+            } catch (e: Exception) { null }
 
+            if (old == null) {
+                writeShift(ref, record)
+            } else {
+                askExistingDate(ref, old, record)
+            }
+        }
+    }
+
+    // একই তারিখে আগের ডাটা থাকলে: যোগ / বদলানো / বাতিল
+    private fun askExistingDate(ref: DocumentReference, old: ShiftRecord, record: ShiftRecord) {
+        val canAdd = old.taxiType.isEmpty() || old.taxiType == record.taxiType
+        val oldTrips = SalaryCalculator.rawTripsOf(old)
+        val msg = "This date already has saved data:\n" +
+                "Shift Total: %.2f AED, Trips: %d\n\n".format(Locale.ENGLISH, old.shiftTotal, oldTrips) +
+                "এই তারিখে আগে থেকে ডাটা সেভ আছে।\n\n" +
+                (if (canAdd) "• Add to saved = আগেরটার সাথে যোগ হবে (দ্বিতীয়/তৃতীয় শিফট)\n" else "") +
+                "• Replace = আগেরটা মুছে এটা বসবে"
+        val b = AlertDialog.Builder(this)
+            .setTitle("Date already saved")
+            .setMessage(msg)
+            .setNegativeButton("Replace") { _, _ -> writeShift(ref, record) }
+            .setNeutralButton("Cancel", null)
+        if (canAdd) {
+            b.setPositiveButton("➕ Add to saved") { _, _ -> writeShift(ref, addToSaved(old, record)) }
+        }
+        b.show()
+    }
+
+    // আগে সেভ করা দিনের সাথে নতুন সংখ্যা যোগ (দুটোই ফর্মের একই নিয়মে সেভ হয়েছে)
+    private fun addToSaved(old: ShiftRecord, n: ShiftRecord): ShiftRecord = n.copy(
+        driverNo = n.driverNo.ifEmpty { old.driverNo },
+        shiftTotal = r2(old.shiftTotal + n.shiftTotal),
+        totalSharjah = r2(old.totalSharjah + n.totalSharjah),
+        totalTollways = r2(old.totalTollways + n.totalTollways),
+        shiftTrips = SalaryCalculator.rawTripsOf(old) + n.shiftTrips,
+        bookings = old.bookings + n.bookings,
+        airportTrips = old.airportTrips + n.airportTrips,
+        tripsNet = false,
+        kmHired = r2(old.kmHired + n.kmHired),
+        kmVacant = r2(old.kmVacant + n.kmVacant),
+        paidInCareem = r2(old.paidInCareem + n.paidInCareem),
+        halaPeak = r2(old.halaPeak + n.halaPeak),
+        tips = r2(old.tips + n.tips)
+    )
+
+    private fun writeShift(ref: DocumentReference, rec: ShiftRecord) {
+        lifecycleScope.launch {
+            try {
+                ref.set(rec).await()
                 Toast.makeText(this@AddShiftActivity, "Saved successfully ✅", Toast.LENGTH_SHORT).show()
                 finish()
             } catch (e: Exception) {

@@ -807,6 +807,7 @@ class MainActivity : AppCompatActivity() {
             airportTrips = summary.dayResults.sumOf { it.record.airportTrips },
             totalDeposit = summary.totalDeposit,
             totalKmHired = summary.dayResults.sumOf { it.record.kmHired },
+            totalKmVacant = summary.dayResults.sumOf { it.record.kmVacant },
             normalTrips = summary.dayResults.sumOf { SalaryCalculator.normalTripsOf(it.record) },
             days = summary.dayResults.map {
                 ReportDay(

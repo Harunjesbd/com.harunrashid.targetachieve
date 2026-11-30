@@ -191,29 +191,28 @@
             </LinearLayout>
 
             <!-- সাদা কার্ড: Total Deposit | Total KM Hired -->
+            <!-- সাদা কার্ড: Total Deposit | Total KM Hired | Total KM Vacant (একটি কার্ড, তিনটি ঘর) -->
             <LinearLayout
                 android:id="@+id/cardDeposit"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="12dp"
-                android:orientation="horizontal">
+                android:background="@drawable/bg_card_light"
+                android:orientation="horizontal"
+                android:padding="12dp">
 
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="0dp"
-                    android:layout_marginEnd="5dp"
                     android:layout_weight="1"
-                    android:background="@drawable/bg_card_light"
-                    android:orientation="vertical"
-                    android:padding="12dp">
+                    android:orientation="vertical">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="TOTAL DEPOSIT"
                         android:textColor="#8A6D10"
-                        android:textSize="10sp"
+                        android:textSize="9sp"
                         android:textStyle="bold" />
 
                     <TextView
@@ -223,8 +222,8 @@
                         android:layout_marginTop="3dp"
                         android:maxLines="1"
                         android:autoSizeTextType="uniform"
-                        android:autoSizeMinTextSize="13sp"
-                        android:autoSizeMaxTextSize="22sp"
+                        android:autoSizeMinTextSize="11sp"
+                        android:autoSizeMaxTextSize="18sp"
                         android:textColor="#10204F"
                         android:textStyle="bold" />
                 </LinearLayout>
@@ -232,19 +231,16 @@
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="5dp"
-                    android:layout_marginEnd="0dp"
+                    android:layout_marginStart="6dp"
                     android:layout_weight="1"
-                    android:background="@drawable/bg_card_light"
-                    android:orientation="vertical"
-                    android:padding="12dp">
+                    android:orientation="vertical">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="TOTAL KM HIRED"
                         android:textColor="#8A6D10"
-                        android:textSize="10sp"
+                        android:textSize="9sp"
                         android:textStyle="bold" />
 
                     <TextView
@@ -254,8 +250,36 @@
                         android:layout_marginTop="3dp"
                         android:maxLines="1"
                         android:autoSizeTextType="uniform"
-                        android:autoSizeMinTextSize="13sp"
-                        android:autoSizeMaxTextSize="22sp"
+                        android:autoSizeMinTextSize="11sp"
+                        android:autoSizeMaxTextSize="18sp"
+                        android:textColor="#10204F"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="TOTAL KM VACANT"
+                        android:textColor="#8A6D10"
+                        android:textSize="9sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvTotalKmVacant"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:maxLines="1"
+                        android:autoSizeTextType="uniform"
+                        android:autoSizeMinTextSize="11sp"
+                        android:autoSizeMaxTextSize="18sp"
                         android:textColor="#10204F"
                         android:textStyle="bold" />
                 </LinearLayout>
