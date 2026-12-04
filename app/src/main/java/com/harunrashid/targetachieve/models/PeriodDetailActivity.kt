@@ -59,6 +59,10 @@ class PeriodDetailActivity : AppCompatActivity() {
         val avg = if (sorted.isEmpty()) 0.0 else total / sorted.size
         binding.tvAvgClean.text = "%.0f".format(Locale.ENGLISH, avg)
 
+        // দৈনিক গড় Deposit = মোট Deposit ÷ দিনের সংখ্যা
+        val avgDeposit = if (sorted.isEmpty()) 0.0 else totalDeposit / sorted.size
+        binding.tvAvgDeposit.text = "%.0f".format(Locale.ENGLISH, avgDeposit)
+
         showDays()
     }
 
