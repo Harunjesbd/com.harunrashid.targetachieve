@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ta_login_title">TARGET ACHIEVE - লগ ইন</string>
+    <string name="ta_login_hint_name">পুরো নাম</string>
+    <string name="ta_login_hint_driver_no">ড্রাইভার নং (Driver No)</string>
+    <string name="ta_login_hint_mobile">মোবাইল নম্বর</string>
+    <string name="ta_login_btn">লগ ইন</string>
+    <string name="ta_login_to_signup">নতুন ব্যবহারকারী? অ্যাকাউন্ট খুলুন</string>
+    <string name="ta_signup_to_login">আগে থেকেই অ্যাকাউন্ট আছে? লগ ইন করুন</string>
+    <string name="ta_pw_expired">আপনার ফ্রি ট্রায়াল শেষ হয়ে গেছে। চালিয়ে যেতে নিচের একটি প্ল্যান নিন।</string>
+    <string name="ta_pw_plan_30">৩০ দিন</string>
+    <string name="ta_pw_price_30">২ দিরহাম</string>
+    <string name="ta_pw_plan_180">৬ মাস</string>
+    <string name="ta_pw_price_180">১০ দিরহাম</string>
+    <string name="ta_pw_plan_365">১২ মাস</string>
+    <string name="ta_pw_price_365">২০ দিরহাম</string>
+    <string name="ta_pw_pay_instruction">BOTIM অথবা DUPAY দিয়ে এই নম্বরে পেমেন্ট করুন:</string>
+    <string name="ta_pw_activation_instruction">পেমেন্টের পর অ্যাডমিন WhatsApp-এ একটি অ্যাক্টিভেশন কোড পাঠাবে, সেটি এখানে বসান:</string>
+    <string name="ta_pw_code_hint">যেমন: TA-4F82K1</string>
+    <string name="ta_pw_activate">অ্যাক্টিভেট করুন</string>
+    <string name="ta_pw_support">সাহায্য লাগলে WhatsApp-এ যোগাযোগ করুন</string>
+</resources>

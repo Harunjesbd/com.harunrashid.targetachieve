@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ta_login_title">TARGET ACHIEVE - Log In</string>
+    <string name="ta_login_hint_name">Full Name</string>
+    <string name="ta_login_hint_driver_no">Driver No</string>
+    <string name="ta_login_hint_mobile">Mobile Number</string>
+    <string name="ta_login_btn">Log In</string>
+    <string name="ta_login_to_signup">New User? Create Account</string>
+    <string name="ta_signup_to_login">Already have an account? Log In</string>
+    <string name="ta_pw_expired">Your free trial has ended. Choose a plan below to continue.</string>
+    <string name="ta_pw_plan_30">30 Days</string>
+    <string name="ta_pw_price_30">2 AED</string>
+    <string name="ta_pw_plan_180">6 Months</string>
+    <string name="ta_pw_price_180">10 AED</string>
+    <string name="ta_pw_plan_365">12 Months</string>
+    <string name="ta_pw_price_365">20 AED</string>
+    <string name="ta_pw_pay_instruction">Pay via BOTIM or DUPAY to this number:</string>
+    <string name="ta_pw_activation_instruction">After payment, the admin will send an Activation Code on WhatsApp. Enter it here:</string>
+    <string name="ta_pw_code_hint">e.g. TA-4F82K1</string>
+    <string name="ta_pw_activate">Activate</string>
+    <string name="ta_pw_support">Need help? Contact us on WhatsApp</string>
+</resources>

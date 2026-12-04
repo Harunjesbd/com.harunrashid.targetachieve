@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TARGET ACHIEVE</string>
+    <string name="nav_open">মেনু খুলুন</string>
+    <string name="nav_close">মেনু বন্ধ করুন</string>
+
+    <!-- Signup -->
+    <string name="app_title">TARGET ACHIEVE</string>
+    <string name="app_subtitle">দুবাই ট্যাক্সি বেতন ট্র্যাকার</string>
+    <string name="label_your_name">আপনার নাম</string>
+    <string name="hint_your_name">যেমন: মো. রহিম উদ্দিন</string>
+    <string name="label_driver_id">ড্রাইভার নং (Driver No)</string>
+    <string name="hint_driver_id">আপনার Driver No লিখুন</string>
+    <string name="label_mobile_number">মোবাইল নম্বর</string>
+    <string name="hint_mobile_number">যেমন: +971501234567</string>
+    <string name="taxi_type">ট্যাক্সির ধরন</string>
+    <string name="radio_shift_taxi">শিফট ট্যাক্সি</string>
+    <string name="radio_airport_taxi">এয়ারপোর্ট ট্যাক্সি</string>
+    <string name="btn_open_target_achieve">TARGET ACHIEVE চালু করুন</string>
+    <string name="signup_tagline">দুবাই ট্যাক্সি বেতন ট্র্যাকার</string>
+    <string name="signup_label_name">আপনার নাম</string>
+    <string name="signup_hint_name">যেমন: মো. রহিম উদ্দিন</string>
+    <string name="signup_label_mobile">মোবাইল নম্বর</string>
+    <string name="signup_hint_mobile">যেমন: +971501234567</string>
+    <string name="signup_label_taxi_type">ট্যাক্সির ধরন</string>
+    <string name="signup_shift_taxi">শিফট ট্যাক্সি</string>
+    <string name="signup_airport_taxi">এয়ারপোর্ট ট্যাক্সি</string>
+    <string name="signup_btn_start">ফ্রি ট্রায়াল শুরু করুন (৬০ দিন)</string>
+    <string name="signup_error_missing_fields">নাম ও মোবাইল নম্বর দুটোই দিন</string>
+    <string name="signup_error_generic">কিছু একটা সমস্যা হয়েছে: %1$s। ইন্টারনেট সংযোগ দেখুন।</string>
+    <string name="signup_dialog_trial_used_title">ট্রায়াল আগেই ব্যবহার হয়েছে</string>
+    <string name="signup_dialog_trial_used_message">এই মোবাইল নম্বর বা ডিভাইসে আগেই ফ্রি ট্রায়াল নেওয়া হয়েছে। সাবস্ক্রাইব করতে সাপোর্টে যোগাযোগ করুন।</string>
+    <string name="dialog_ok">ঠিক আছে</string>
+
+    <!-- Home / Dashboard -->
+    <string name="home_current_period">চলতি পিরিয়ড (২১ - ২০)</string>
+    <string name="home_total_clean_money">মোট ক্লিন মানি</string>
+    <string name="home_total_salary">মোট বেতন (এ পর্যন্ত)</string>
+    <string name="home_btn_add_shift">+ আজকের শিফট সামারি যোগ করুন</string>
+    <string name="home_btn_view_reports">সেভ করা রিপোর্ট দেখুন</string>
+    <string name="home_btn_finalize">এই পিরিয়ড ফাইনাল করে সেভ করুন</string>
+    <string name="home_share_text">আমি বেতন হিসাব করতে \'Target Achieve\' অ্যাপ ব্যবহার করি — আপনিও চেষ্টা করুন!</string>
+    <string name="home_share_via">শেয়ার করুন</string>
+    <string name="home_error_profile">প্রোফাইল লোড করা যায়নি: %1$s</string>
+    <string name="home_error_data">ডেটা লোড করা যায়নি: %1$s</string>
+    <string name="home_trial_days_left">আপনার ফ্রি ট্রায়াল আর %1$d দিন আছে</string>
+    <string name="home_no_shifts_to_finalize">এখনো কোনো শিফট যোগ হয়নি, ফাইনাল করার কিছু নেই</string>
+    <string name="home_finalize_success_title">সেভ হয়েছে ✅</string>
+    <string name="home_finalize_success_message">এই পিরিয়ডের রিপোর্ট সেভ হয়েছে। \'সেভ করা রিপোর্ট দেখুন\' থেকে দেখতে পারবেন।</string>
+    <string name="home_error_finalize">সেভ করা যায়নি: %1$s</string>
+    <string name="home_achieved_target">➤ অর্জিত টার্গেট %%: %1$.1f%% (%2$.0f AED)</string>
+    <string name="home_next_target">পরের টার্গেটে (%1$.1f%%) পৌঁছাতে দৈনিক লাগবে: %2$.0f AED</string>
+    <string name="home_highest_target">আপনি সর্বোচ্চ টার্গেট লেভেলে আছেন!</string>
+    <string name="amount_aed">%1$.0f AED</string>
+
+    <!-- Nav Drawer -->
+    <string name="drawer_label_taxi_type">ট্যাক্সির ধরন</string>
+    <string name="drawer_shift">শিফট</string>
+    <string name="drawer_airport">এয়ারপোর্ট</string>
+    <string name="drawer_biometric_lock">বায়োমেট্রিক লক</string>
+    <string name="drawer_language">ভাষা</string>
+    <string name="drawer_share_app">এই অ্যাপ শেয়ার করুন</string>
+    <string name="drawer_support">সাপোর্ট</string>
+    <string name="drawer_whatsapp">WhatsApp: +971 55 233 5930</string>
+    <string name="drawer_email">Email: admininfo.bd@gmail.com</string>
+    <string name="user_name">ব্যবহারকারীর নাম</string>
+    <string name="mobile_number">মোবাইল নম্বর</string>
+    <string name="shift">শিফট</string>
+    <string name="airport">এয়ারপোর্ট</string>
+    <string name="biometric_lock">বায়োমেট্রিক লক</string>
+    <string name="language_title">ভাষা / Language</string>
+    <string name="share_app">এই অ্যাপ শেয়ার করুন</string>
+    <string name="support">সাপোর্ট</string>
+    <string name="admin_panel">🔒 অ্যাডমিন প্যানেল</string>
+
+    <!-- Add Shift -->
+    <string name="add_shift_title">আজকের শিফট যোগ করুন</string>
+    <string name="add_shift_subtitle">পরিষ্কার ও সম্পূর্ণ ছবি তুলুন বা আপলোড করুন</string>
+    <string name="add_shift_btn_capture">📷 ছবি তুলুন</string>
+    <string name="add_shift_btn_gallery">🖼 আপলোড</string>
+    <string name="add_shift_confirm_title">ছবিটা কি ঠিক আছে?</string>
+    <string name="add_shift_confirm_message">সেভ চাপার আগে ছবিটা পরিষ্কার ও সম্পূর্ণ কিনা দেখে নিন, নইলে আবার তুলুন।</string>
+    <string name="add_shift_save">সেভ</string>
+    <string name="add_shift_retake">আবার তুলুন</string>
+    <string name="add_shift_reading">ছবি থেকে তথ্য পড়া হচ্ছে...</string>
+    <string name="add_shift_read_success">তথ্য পড়া হয়েছে — নিচে দেখে নিন (ভুল থাকলে ঠিক করুন)</string>
+    <string name="add_shift_read_failed">নিজে থেকে পড়া যায়নি (%1$s) — নিচে হাতে লিখুন</string>
+    <string name="add_shift_review_note">নিচের তথ্য দেখে ভুল থাকলে ঠিক করুন, তারপর সেভ করুন</string>
+    <string name="add_shift_label_plate_no">প্লেট নং</string>
+    <string name="add_shift_label_shift_total">শিফট টোটাল (AED)</string>
+    <string name="add_shift_label_waiting_charges">ওয়েটিং চার্জ (AED)</string>
+    <string name="add_shift_label_total_sharjah">টোটাল শারজাহ (AED)</string>
+    <string name="add_shift_label_total_tollways">টোটাল টোলওয়ে (AED)</string>
+    <string name="add_shift_label_shift_trips">শিফট ট্রিপ</string>
+    <string name="add_shift_label_bookings">বুকিং</string>
+    <string name="add_shift_label_airport_trips">এয়ারপোর্ট ট্রিপ (রিসিপ্টে না থাকলে হাতে লিখুন)</string>
+    <string name="add_shift_label_km_hired">কিলোমিটার হায়ার্ড (km)</string>
+    <string name="add_shift_label_km_vacant">কিলোমিটার ভ্যাকান্ট (km)</string>
+    <string name="add_shift_label_paid_in_careem">Careem-এ পেইড (AED)</string>
+    <string name="add_shift_label_hala_peak">হালা পিক (AED)</string>
+    <string name="add_shift_label_tips">টিপস (AED)</string>
+    <string name="add_shift_btn_save">শিফট সেভ করুন</string>
+    <string name="add_shift_login_error">লগ ইনে সমস্যা, আবার চেষ্টা করুন</string>
+    <string name="add_shift_save_success">সেভ হয়েছে ✅</string>
+    <string name="add_shift_save_error">সেভ করা যায়নি: %1$s</string>
+    <string name="add_shift_camera_permission_denied">ছবি তুলতে ক্যামেরার অনুমতি লাগবে। সেটিংসে গিয়ে চালু করুন।</string>
+    <string name="add_shift_camera_launch_error">ক্যামেরা খোলা যায়নি: %1$s</string>
+    <string name="add_shift_image_load_error">ছবি লোড করা যায়নি: %1$s</string>
+    <string name="add_shift_capture_cancelled">ছবি তোলা বাতিল হয়েছে</string>
+    <string name="add_shift_no_text_found">ছবিতে কোনো লেখা পাওয়া যায়নি</string>
+
+    <!-- Reports list -->
+    <string name="reports_title">সেভ করা রিপোর্ট</string>
+    <string name="reports_empty">এখনো কোনো রিপোর্ট সেভ করা হয়নি</string>
+    <string name="reports_error">রিপোর্ট লোড করা যায়নি: %1$s</string>
+    <string name="reports_card_summary">চূড়ান্ত বেতন: %1$.0f AED   |   টার্গেট: %2$.1f%%</string>
+
+    <!-- Report detail -->
+    <string name="report_user_name">ব্যবহারকারী: %1$s</string>
+    <string name="report_period">চলতি মাস: %1$s → %2$s</string>
+    <string name="report_total_clean_money">মোট ক্লিন মানি: %1$.0f AED</string>
+    <string name="report_base_salary">মূল বেতন (ক্লিন মানি × টার্গেট %%): %1$.0f AED</string>
+    <string name="report_extra_add">+ টিপস: %1$.0f AED</string>
+    <string name="report_fuel_penalty">- জ্বালানি জরিমানা (বাড়তি ভ্যাকান্ট কিমি): %1$.0f AED</string>
+    <string name="report_final_salary">চূড়ান্ত বেতন: %1$.0f AED</string>
+    <string name="report_btn_export_jpeg">JPEG এক্সপোর্ট</string>
+    <string name="report_btn_export_pdf">PDF এক্সপোর্ট</string>
+    <string name="report_error">রিপোর্ট লোড করা যায়নি: %1$s</string>
+
+    <!-- Paywall -->
+    <string name="paywall_expiry_message">আপনার ফ্রি ট্রায়াল শেষ। চালিয়ে যেতে নিচের একটি প্ল্যান নিন।</string>
+    <string name="paywall_plan_30_title">৩০ দিন</string>
+    <string name="paywall_plan_30_price">২ AED</string>
+    <string name="paywall_plan_180_title">৬ মাস</string>
+    <string name="paywall_plan_180_price">১০ AED</string>
+    <string name="paywall_plan_365_title">১২ মাস</string>
+    <string name="paywall_plan_365_price">২০ AED</string>
+    <string name="paywall_pay_instruction">BOTIM বা DUPAY দিয়ে এই নম্বরে পেমেন্ট করুন:</string>
+    <string name="paywall_activation_instruction">পেমেন্টের পর অ্যাডমিন WhatsApp-এ একটি অ্যাক্টিভেশন কোড পাঠাবে — সেটি এখানে বসান:</string>
+    <string name="paywall_hint_code">যেমন: TA-4F82K1</string>
+    <string name="paywall_btn_activate">অ্যাক্টিভেট করুন</string>
+    <string name="paywall_contact_support">সাহায্যের জন্য WhatsApp-এ যোগাযোগ করুন</string>
+    <string name="paywall_error_empty_code">কোডটি লিখুন</string>
+    <string name="paywall_error_invalid_code">এই কোডটি সঠিক নয়</string>
+    <string name="paywall_error_used_code">এই কোডটি আগেই ব্যবহার হয়ে গেছে</string>
+    <string name="paywall_success">✅ অ্যাক্টিভেট হয়েছে! ধন্যবাদ।</string>
+    <string name="paywall_error_generic">কিছু একটা সমস্যা হয়েছে: %1$s</string>
+
+    <!-- Motivational notices -->
+    <string name="notice_low">আপনি ভালো করছেন, তবে ভালো বেতনের জন্য ডিউটির সময় ও ট্রিপ বাড়ান।</string>
+    <string name="notice_mid">আপনি আরও ভালো করছেন, তবে আরও ভালো বেতনের জন্য ডিউটির সময় ও ট্রিপ বাড়ান।</string>
+    <string name="notice_high">চমৎকার!! আপনি সেরা করছেন। এভাবেই চালিয়ে যান।</string>
+</resources>
